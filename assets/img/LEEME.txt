@@ -1,0 +1,20 @@
+📦 CARPETA DE IMÁGENES — assets/img/
+────────────────────────────────────
+
+Acá van tus fotos. Los nombres sugeridos son:
+
+  foto1.jpg      → Tu foto de la ventana "Inicio" (y del recuadro "yo.jpg")
+  foto2.jpg      → Recuadro "proyecto.png" del escritorio
+  foto3.jpg      → Recuadro "trabajo.jpg" del escritorio
+  foto4.jpg      → Recuadro "otto.jpg" del escritorio (foto del robot)
+  proyecto1.png  → Captura de ShopTec5 (ventana Proyectos)
+  proyecto2.png  → Captura de Preceptoría MGL
+  proyecto3.png  → Captura del Robot Otto
+  proyecto4.png  → Proyecto 4 (cuando lo tengas)
+
+Cuando tengas una imagen:
+  1. Guardala en esta carpeta con el nombre que corresponde.
+  2. Abrí index.html y buscá el comentario <!-- <img src="assets/img/...">
+  3. Descomentá esa línea (borrá <!-- y -->) y borrá el emoji.
+
+El PDF del curriculum va en assets/docs/cv.pdf
