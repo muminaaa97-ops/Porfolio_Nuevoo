@@ -254,7 +254,7 @@
         <div class="window-controls">
           <span class="dot dot-close" onclick="closeWindow('win-inicio')"></span>
           <span class="dot dot-min" onclick="closeWindow('win-inicio')"></span>
-          <span class="dot dot-max"></span>
+          <span class="dot dot-max" onclick="toggleMaximize(this)" title="Maximizar / restaurar"></span>
         </div>
         <span class="window-title">Bienvenida.txt — Inicio</span>
         <span style="width: 45px;"></span>
@@ -278,7 +278,7 @@
         <div class="window-controls">
           <span class="dot dot-close" onclick="closeWindow('win-sobremi')"></span>
           <span class="dot dot-min" onclick="closeWindow('win-sobremi')"></span>
-          <span class="dot dot-max"></span>
+          <span class="dot dot-max" onclick="toggleMaximize(this)" title="Maximizar / restaurar"></span>
         </div>
         <span class="window-title">Sobre_mi.pages</span>
         <span style="width: 45px;"></span>
@@ -297,7 +297,7 @@
         <div class="window-controls">
           <span class="dot dot-close" onclick="closeWindow('win-habilidades')"></span>
           <span class="dot dot-min" onclick="closeWindow('win-habilidades')"></span>
-          <span class="dot dot-max"></span>
+          <span class="dot dot-max" onclick="toggleMaximize(this)" title="Maximizar / restaurar"></span>
         </div>
         <span class="window-title">Habilidades.app</span>
         <span style="width: 45px;"></span>
@@ -369,7 +369,7 @@
         <div class="window-controls">
           <span class="dot dot-close" onclick="closeWindow('win-cv')"></span>
           <span class="dot dot-min" onclick="closeWindow('win-cv')"></span>
-          <span class="dot dot-max"></span>
+          <span class="dot dot-max" onclick="toggleMaximize(this)" title="Maximizar / restaurar"></span>
         </div>
         <span class="window-title">Curriculum_Vitae.pdf</span>
         <span style="width: 45px;"></span>
@@ -413,7 +413,7 @@
         <div class="window-controls">
           <span class="dot dot-close" onclick="closeWindow('win-proyectos')"></span>
           <span class="dot dot-min" onclick="closeWindow('win-proyectos')"></span>
-          <span class="dot dot-max"></span>
+          <span class="dot dot-max" onclick="toggleMaximize(this)" title="Maximizar / restaurar"></span>
         </div>
         <span class="window-title">Mis_Proyectos — Finder</span>
         <span style="width: 45px;"></span>
@@ -471,6 +471,7 @@
             <div class="project-actions">
               <a href="https://rotiseria-qr-final.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm">🌐 Ver proyecto</a>
               <button type="button" class="btn btn-sm btn-ghost" onclick="showQR('Rotisería', 'https://rotiseria-qr-final.onrender.com')">📱 QR móvil</button>
+              <button type="button" class="btn btn-sm btn-cred" onclick="showCredentials('rotiseria')">🔐 Credenciales</button>
             </div>
           </div>
 
@@ -497,6 +498,7 @@
             <div class="project-actions">
               <a href="https://sebasbel2007.github.io/app-meditar/" target="_blank" rel="noopener noreferrer" class="btn btn-sm">🌐 Ver proyecto</a>
               <button type="button" class="btn btn-sm btn-ghost" onclick="showQR('Bienestar Digital', 'https://sebasbel2007.github.io/app-meditar/')">📱 QR móvil</button>
+              <button type="button" class="btn btn-sm btn-cred" onclick="showCredentials('bienestar')">🔐 Credenciales</button>
             </div>
           </div>
 
@@ -549,7 +551,7 @@
         <div class="window-controls">
           <span class="dot dot-close" onclick="closeWindow('win-contacto')"></span>
           <span class="dot dot-min" onclick="closeWindow('win-contacto')"></span>
-          <span class="dot dot-max"></span>
+          <span class="dot dot-max" onclick="toggleMaximize(this)" title="Maximizar / restaurar"></span>
         </div>
         <span class="window-title">Mensajes — Contacto</span>
         <span style="width: 45px;"></span>
@@ -629,6 +631,19 @@
       <p class="qr-hint">Escaneá con la cámara del celu 📱</p>
       <p class="qr-url" id="qr-url"></p>
       <a class="btn btn-sm" id="qr-link" href="#" target="_blank" rel="noopener noreferrer">Abrir igual acá</a>
+    </div>
+  </div>
+
+  <!-- VENTANITA EMERGENTE: credenciales de acceso a los proyectos -->
+  <div class="modal-overlay" id="credentials-overlay" onclick="if (event.target === this) closeCredentials()">
+    <div class="credentials-modal" role="dialog" aria-modal="true" aria-labelledby="credentials-title">
+      <div class="qr-head">
+        <span class="qr-title" id="credentials-title">Credenciales</span>
+        <button type="button" class="qr-close" onclick="closeCredentials()" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="credentials-subtitle">Tocá el ícono 📋 para copiar cada dato.</p>
+      <div class="credentials-list" id="credentials-list"></div>
+      <p class="credentials-note" id="credentials-note"></p>
     </div>
   </div>
 

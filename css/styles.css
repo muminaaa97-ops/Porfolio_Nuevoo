@@ -442,15 +442,43 @@ body {
   border-radius: 14px;
   box-shadow: var(--shadow);
   width: 460px;
-  max-width: 92vw;
+  max-width: 94vw;
+  min-width: 320px;
+  max-height: 88vh;
+  min-height: 220px;
   display: none;
   flex-direction: column;
   overflow: hidden;
+  /* Redimensionable desde la esquina inferior derecha, como una ventana real */
+  resize: both;
   animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .window.active {
   display: flex;
+}
+
+/* Puntito verde: maximiza la ventana a todo el escritorio */
+.window.maximized {
+  top: 40px !important;
+  left: 1.5vw !important;
+  width: 97vw !important;
+  height: calc(100vh - 105px) !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+/* Pista visual del tirador para agrandar la ventana */
+.window::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 13px;
+  height: 13px;
+  background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(30, 30, 30, 0.45) 3px 5px);
+  pointer-events: none;
+  z-index: 3;
 }
 
 @keyframes popIn {
@@ -496,7 +524,8 @@ body {
 
 .window-body {
   padding: 20px;
-  max-height: 65vh;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
   user-select: text;
   line-height: 1.55;
@@ -683,6 +712,10 @@ body {
   background: var(--white);
 }
 
+.btn-cred {
+  background: var(--pink);
+}
+
 .project-thumb {
   position: relative;
   height: 100px;
@@ -821,6 +854,120 @@ body {
   color: #666;
   margin-bottom: 10px;
   word-break: break-all;
+}
+
+/* ---------- VENTANITA DE CREDENCIALES ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 30, 30, 0.35);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10001;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.credentials-modal {
+  width: 420px;
+  max-width: 92vw;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 14px 16px 16px;
+  text-align: left;
+  user-select: text;
+  animation: popIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.credentials-subtitle {
+  font-size: 11.5px;
+  color: #666;
+  margin: -4px 0 10px;
+}
+
+.credentials-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cred-card {
+  border: 1.5px solid var(--black);
+  border-radius: 10px;
+  box-shadow: 2px 2px 0 var(--black);
+  background: #FAF8F4;
+  padding: 9px 10px;
+}
+
+.cred-role {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+  color: #B4238A;
+}
+
+.cred-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.cred-key {
+  flex: 0 0 74px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #555;
+}
+
+.cred-value {
+  flex: 1;
+  min-width: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--white);
+  border: 1px solid rgba(30, 30, 30, 0.25);
+  border-radius: 6px;
+  padding: 3px 7px;
+  word-break: break-all;
+}
+
+.cred-copy {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid var(--black);
+  border-radius: 6px;
+  background: var(--yellow);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cred-copy:hover { background: var(--pink); }
+
+.credentials-note {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #444;
+  margin-top: 11px;
+  padding: 8px 10px;
+  background: #FFF8DC;
+  border: 1.5px dashed var(--black);
+  border-radius: 8px;
 }
 
 .btn {
@@ -1149,6 +1296,8 @@ body {
     top: 60px !important;
     left: 4vw !important;
     width: 92vw;
+    min-width: 0;
+    max-height: 80vh;
   }
   .project-grid {
     grid-template-columns: 1fr;

@@ -61,6 +61,21 @@ document.querySelectorAll('.window').forEach(win => {
   win.addEventListener('mousedown', () => bringToFront(win));
 });
 
+// Maximizar / restaurar con el puntito verde (o doble clic en la barra)
+function toggleMaximize(dot) {
+  const win = dot && dot.closest('.window');
+  if (!win) return;
+  bringToFront(win);
+  win.classList.toggle('maximized');
+}
+
+document.querySelectorAll('.window-header').forEach(header => {
+  header.addEventListener('dblclick', () => {
+    const dot = header.querySelector('.dot-max');
+    if (dot) toggleMaximize(dot);
+  });
+});
+
 /* ---------- 3. DOCK: NOMBRE DEL PROGRAMA + REBOTE ---------- */
 function dockClick(item, windowId) {
   // Un clic abre la ventana; otro clic sobre el mismo ícono la cierra
@@ -86,6 +101,10 @@ let offsetX = 0, offsetY = 0;
 
 function dragStart(e, id) {
   activeWin = document.getElementById(id);
+  if (!activeWin || activeWin.classList.contains('maximized')) {
+    activeWin = null;
+    return;
+  }
   bringToFront(activeWin);
   offsetX = e.clientX - activeWin.offsetLeft;
   offsetY = e.clientY - activeWin.offsetTop;
@@ -200,7 +219,111 @@ function closeQR() {
   document.getElementById('qr-overlay').classList.remove('open');
 }
 
+/* ---------- 7. CREDENCIALES DE PROYECTOS ---------- */
+const CREDENTIALS = {
+  rotiseria: {
+    title: '🔐 Credenciales — Rotisería',
+    accounts: [
+      { role: 'Administrador', user: 'admin@rotiseria.com', pass: 'Admin2026' },
+      { role: 'Cajero',        user: 'cajero@rotiseria.com', pass: 'Cajero2026' },
+      { role: 'Cocina',        user: 'cocina@rotiseria.com', pass: 'Cocina2026' },
+      { role: 'Pantalla TV',   user: 'tv@gmail.com',         pass: 'tv1234' }
+    ],
+    note: ''
+  },
+  bienestar: {
+    title: '🔐 Credenciales — Bienestar Digital',
+    accounts: [
+      { role: 'Usuario de prueba', user: 'usuario1@gmail.com', pass: 'usuario1234', pin: '1234' }
+    ],
+    note: 'También podés crear una cuenta nueva libremente: no hacen falta credenciales exactas para ingresar.'
+  }
+};
+
+function makeCredLine(label, value) {
+  const line = document.createElement('div');
+  line.className = 'cred-line';
+
+  const key = document.createElement('span');
+  key.className = 'cred-key';
+  key.textContent = label;
+
+  const val = document.createElement('code');
+  val.className = 'cred-value';
+  val.textContent = value;
+
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'cred-copy';
+  copy.textContent = '📋';
+  copy.title = 'Copiar ' + label.toLowerCase();
+  copy.addEventListener('click', () => copyCredential(value, copy));
+
+  line.append(key, val, copy);
+  return line;
+}
+
+async function copyCredential(value, btn) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(value);
+    } else {
+      const temp = document.createElement('textarea');
+      temp.value = value;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      temp.remove();
+    }
+    btn.textContent = '✓';
+    setTimeout(() => { btn.textContent = '📋'; }, 1200);
+  } catch (err) {
+    btn.textContent = '✕';
+    setTimeout(() => { btn.textContent = '📋'; }, 1200);
+  }
+}
+
+function showCredentials(key) {
+  const data = CREDENTIALS[key];
+  if (!data) return;
+
+  document.getElementById('credentials-title').textContent = data.title;
+  const list = document.getElementById('credentials-list');
+  list.innerHTML = '';
+
+  data.accounts.forEach(account => {
+    const card = document.createElement('div');
+    card.className = 'cred-card';
+
+    const role = document.createElement('span');
+    role.className = 'cred-role';
+    role.textContent = account.role;
+    card.appendChild(role);
+
+    card.appendChild(makeCredLine('Email', account.user));
+    card.appendChild(makeCredLine('Contraseña', account.pass));
+    if (account.pin) card.appendChild(makeCredLine('PIN', account.pin));
+
+    list.appendChild(card);
+  });
+
+  const note = document.getElementById('credentials-note');
+  note.textContent = data.note;
+  note.style.display = data.note ? 'block' : 'none';
+
+  document.getElementById('credentials-overlay').classList.add('open');
+}
+
+function closeCredentials() {
+  document.getElementById('credentials-overlay').classList.remove('open');
+}
+
 // Cerrar con la tecla Escape
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeQR();
+  if (e.key === 'Escape') {
+    closeQR();
+    closeCredentials();
+  }
 });
